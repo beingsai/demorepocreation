@@ -1,0 +1,75 @@
+10  mkdir -p /mnt/rhel9
+   11  mount -o loop /root/rhel-baseos-9.0-x86_64-dvd.iso /mnt/rhel9
+   12  ls -ltrh
+   13  ls /mnt/rhel9
+   14  cat /etc/mtab 
+   15  cat /etc/fstab 
+   16  vi /etc/fstab 
+   17  cd /etc/yum.repos.d/
+   18  ll
+   19  vi local.repo
+   20  cat local.repo 
+   21   cd /mnt/rhel9/
+   22  ll
+   23  dnf clean all
+   24  dnf makecache
+   25  dnf repolist
+   26  dnf install httpd
+   27  rpm -qa httpd
+   28  systemctl status httpd
+   29  systemctl enable --now httpd
+   30  cd /var/www/html/
+   31  ll
+   32  mkdir -p /var/www/html/repo
+   33  ls
+   34  cp -r /mnt/rhel9/BaseOS /mnt/rhel9/AppStream /var/www/html/repo/
+   35  df -TH 
+   36  ll
+   37 cd repo/
+   38  ll
+   39  chmod -R 755 /var/www/html/repo
+   40  restorecon -R /var/www/html/repo
+   41  ls -ldZ /var/www/html/repo/
+   42  systemctl restart httpd
+   43  systemctl status httpd
+   44  firewall-cmd --add-service=http --permanent
+   45  dnf install firewalld -y
+   46  firewall-cmd --add-service=http --permanent
+   47  systemctl status httpd
+   48  firewall-cmd --add-service=http --permanent
+   49  systemctl start firewalld
+   50  firewall-cmd --add-service=http --permanent
+   51  firewall-cmd --reload
+   52  firewall-cmd --list-services
+   53  ip -a
+   54  ip -ia
+   55  curl http://34.220.80.216/repo
+====================================
+
+[LocalRepo]
+name=RHEL 9 Local Repository
+baseurl=file:///mnt/rhel9/BaseOS
+enabled=1
+gpgcheck=0
+
+[AppStream]
+name=RHEL 9 AppStream Repository
+baseurl=file:///mnt/rhel9/AppStream
+enabled=1
+gpgcheck=0
+====================================
+[BaseOS]
+name=RHEL 9 BaseOS Repo
+baseurl=http://<yum_server_ip>/repo/BaseOS/
+enabled=1
+gpgcheck=0
+
+[AppStream]
+name=RHEL 9 AppStream Repo
+baseurl=http://<yum_server_ip>/repo/AppStream/
+enabled=1
+gpgcheck=0
+
+
+
+
